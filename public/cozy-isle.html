@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Isle Economy — Grade 8 Math & Financial Literacy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-blue: #8EE3F5;
+      --sky-light: #E4F8FD;
+      --parchment: #FAF6EC;
+      --parchment-dark: #EFE6D1;
+      --leaf-green: #6BCB77;
+      --leaf-dark: #45A352;
+      --bell-yellow: #FFD93D;
+      --bell-dark: #E0A800;
+      --coral: #FF6B6B;
+      --coral-dark: #D94848;
+      --choco: #4A3B32;
+      --choco-soft: #7A6558;
+      --wood: #C68B59;
+      --wood-dark: #8C582B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--sky-blue);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 22%),
+        linear-gradient(180deg, #8EE3F5 0%, #BCEFFB 55%, #A8E6CF 100%);
+      color: var(--choco);
+      padding-bottom: 12px;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Cozy tactile card styling */
+    .cozy-card {
+      background-color: var(--parchment);
+      border: 3px solid #E5D7BE;
+      border-radius: 26px;
+      box-shadow: 0 8px 0 #D8C7A8, 0 12px 24px rgba(74, 59, 50, 0.12);
+    }
+
+    .cozy-pill {
+      border-radius: 9999px;
+      border: 2.5px solid #E5D7BE;
+      background: #FFFDF9;
+      box-shadow: 0 4px 0 #DFCFAE;
+    }
+
+    .wood-sign {
+      background: linear-gradient(180deg, #D99B66 0%, #C68B59 100%);
+      border: 3px solid #8C582B;
+      border-radius: 22px;
+      box-shadow: 0 6px 0 #8C582B;
+      color: #FFFDF8;
+    }
+
+    /* Tactile chunky buttons */
+    .btn-cozy {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      border-radius: 18px;
+      cursor: pointer;
+    }
+    .btn-cozy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .btn-cozy:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-cozy:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #77D983 0%, #58B864 100%);
+      border: 2.5px solid #3D8E47;
+      box-shadow: 0 5px 0 #3D8E47;
+      color: #FFFFFF;
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 #3D8E47; }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FFE15D 0%, #F5C31E 100%);
+      border: 2.5px solid #C49300;
+      box-shadow: 0 5px 0 #C49300;
+      color: #4A3B32;
+    }
+    .btn-yellow:active:not(:disabled) { box-shadow: 0 1px 0 #C49300; }
+
+    .btn-coral {
+      background: linear-gradient(180deg, #FF7E7E 0%, #EE5656 100%);
+      border: 2.5px solid #B83535;
+      box-shadow: 0 5px 0 #B83535;
+      color: #FFFFFF;
+    }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 #B83535; }
+
+    .btn-cream {
+      background: #FFFDF8;
+      border: 2.5px solid #D8C7A8;
+      box-shadow: 0 4px 0 #D8C7A8;
+      color: #4A3B32;
+    }
+    .btn-cream:active:not(:disabled) { box-shadow: 0 1px 0 #D8C7A8; }
+
+    /* Spreadsheet styling */
+    .sheet-cell {
+      border: 1px solid #D3C7B2;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .sheet-header {
+      background-color: #E8DEC8;
+      font-weight: 800;
+      color: #4A3B32;
+      text-align: center;
+    }
+
+    /* Custom subtle animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes toastBounceIn {
+      0% { transform: translate(-50%, -24px) scale(0.9); opacity: 0; }
+      60% { transform: translate(-50%, 4px) scale(1.03); opacity: 1; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .toast-animate {
+      animation: toastBounceIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes sparklePop {
+      0% { transform: scale(0) translateY(0); opacity: 1; }
+      100% { transform: scale(1.2) translateY(-28px); opacity: 0; }
+    }
+    .confetti-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: sparklePop 0.8s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      background: #E5D7BE;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFD93D;
+      border: 3px solid #4A3B32;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #4A3B32;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-6">
+
+  <!-- Celebratory Floating Toast Notification for Job Success / Setbacks -->
+  <div id="jobToast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden max-w-md w-[92%] pointer-events-none">
+    <div id="jobToastInner" class="relative overflow-hidden rounded-2xl border-3 p-4 shadow-2xl flex items-center gap-3.5 toast-animate bg-[#ECFDF5] border-[#45A352] text-[#166534]">
+      <div id="jobToastIcon" class="w-12 h-12 rounded-2xl bg-[#6BCB77] text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow-md">✓</div>
+      <div class="flex-1 min-w-0">
+        <div id="jobToastTitle" class="font-display font-bold text-base leading-tight">SUCCESS! ✓ Job Complete!</div>
+        <div id="jobToastBody" class="text-xs font-bold opacity-90 mt-0.5">+600 B earned • -1 hr used</div>
+        <div id="jobToastMath" class="text-[11px] font-mono-code opacity-80 mt-0.5">Net Profit = Revenue − Cost</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- Top Header Banner -->
+    <header class="cozy-card p-4 sm:p-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Original Cozy Leaf & Bell Emblem SVG -->
+        <div class="w-14 h-14 rounded-2xl bg-[#6BCB77] border-3 border-[#3D8E47] flex items-center justify-center shadow-md shrink-0 animate-float">
+          <svg viewBox="0 0 64 64" class="w-10 h-10">
+            <path d="M32 10 C48 10, 54 24, 48 40 C42 52, 24 54, 16 44 C10 34, 16 14, 32 10 Z" fill="#FFFDF8" stroke="#3D8E47" stroke-width="3.5"/>
+            <path d="M22 42 C28 32, 36 24, 44 18" stroke="#6BCB77" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <circle cx="38" cy="36" r="6" fill="#FFD93D" stroke="#C49300" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#4A3B32] tracking-tight">Cozy Isle Economy</h1>
+            <span class="px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider rounded-full bg-[#FFD93D] text-[#4A3B32] border-2 border-[#C49300]">
+              Grade 8 Math • CR Marchant MS
+            </span>
+            <span id="headerWeekBadge" class="px-3 py-0.5 text-xs font-extrabold rounded-full bg-[#E4F8FD] text-[#1E4E8C] border-2 border-[#8EE3F5]">
+              Week 1 of 1 • Sunday (Day 1 / 7)
+            </span>
+          </div>
+          <p class="text-sm text-[#7A6558] font-semibold">
+            Ontario Curriculum Sandbox: Number Sense (Strand B), Coding &amp; Spreadsheets (Strand C3), Financial Literacy (Strand F)
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <div class="flex items-center gap-1 bg-[#EFE6D1] p-1 rounded-2xl border-2 border-[#D8C7A8]">
+          <span class="text-[11px] font-extrabold text-[#7A6558] px-1.5 uppercase">Weeks:</span>
+          <button onclick="quickSetWeeks(1)" id="hdrWeekBtn-1" class="btn-cozy btn-green px-2.5 py-1 text-xs">1W</button>
+          <button onclick="quickSetWeeks(2)" id="hdrWeekBtn-2" class="btn-cozy btn-cream px-2.5 py-1 text-xs">2W</button>
+          <button onclick="quickSetWeeks(3)" id="hdrWeekBtn-3" class="btn-cozy btn-cream px-2.5 py-1 text-xs">3W</button>
+        </div>
+        <button onclick="openModal('fieldGuideModal')" class="btn-cozy btn-cream px-3.5 py-2 text-sm flex items-center gap-1.5">
+          <span>📘</span> Student Field Guide
+        </button>
+        <button onclick="openModal('curriculumModal')" class="btn-cozy btn-cream px-3.5 py-2 text-sm flex items-center gap-1.5">
+          <span>🍁</span> Ontario Curriculum
+        </button>
+        <button onclick="openSetupModal()" class="btn-cozy btn-coral px-3.5 py-2 text-sm flex items-center gap-1.5">
+          <span>🔄</span> New Game / Setup
+        </button>
+      </div>
+    </header>
+
+    <!-- Live HUD / Financial Dashboard Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <!-- Day Counter -->
+      <div class="cozy-pill p-3.5 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#8EE3F5] border-2 border-[#4BA3B8] flex items-center justify-center text-xl shrink-0">🗓️</div>
+        <div>
+          <div id="hudWeekLabel" class="text-xs font-extrabold uppercase text-[#7A6558]">Week 1 of 1</div>
+          <div id="hudDayLabel" class="text-lg sm:text-xl font-display font-bold text-[#4A3B32]">Day 1: Sunday</div>
+        </div>
+      </div>
+
+      <!-- Bell Pouch (Cash) -->
+      <div class="cozy-pill p-3.5 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#FFD93D] border-2 border-[#C49300] flex items-center justify-center text-xl shrink-0">💰</div>
+        <div>
+          <div class="text-xs font-extrabold uppercase text-[#7A6558]">Bell Pouch (Cash)</div>
+          <div id="hudBells" class="text-lg sm:text-xl font-display font-bold text-[#4A3B32]">10,000 B</div>
+        </div>
+      </div>
+
+      <!-- Root-Crop Inventory -->
+      <div class="cozy-pill p-3.5 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#A8E6CF] border-2 border-[#45A352] flex items-center justify-center text-xl shrink-0">🌱</div>
+        <div>
+          <div class="text-xs font-extrabold uppercase text-[#7A6558]">Turnips Owned</div>
+          <div id="hudTurnips" class="text-lg sm:text-xl font-display font-bold text-[#4A3B32]">0 <span class="text-xs font-sans text-[#7A6558]">(0 B)</span></div>
+        </div>
+      </div>
+
+      <!-- Bridge & Home Loan -->
+      <div class="cozy-pill p-3.5 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#FFB3B3] border-2 border-[#D94848] flex items-center justify-center text-xl shrink-0">🌉</div>
+        <div>
+          <div class="text-xs font-extrabold uppercase text-[#7A6558]">Island Loan Debt</div>
+          <div id="hudDebt" class="text-lg sm:text-xl font-display font-bold text-[#D94848]">50,000 B</div>
+        </div>
+      </div>
+
+      <!-- Net Worth -->
+      <div class="cozy-pill p-3.5 flex items-center gap-3 col-span-2 lg:col-span-1">
+        <div class="w-11 h-11 rounded-full bg-[#D8B4FE] border-2 border-[#7E22CE] flex items-center justify-center text-xl shrink-0">📊</div>
+        <div>
+          <div class="text-xs font-extrabold uppercase text-[#7A6558]">Net Worth</div>
+          <div id="hudNetWorth" class="text-lg sm:text-xl font-display font-bold text-[#4A3B32]">-40,000 B</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Financial Goal Progress Bar (Strand F1.1 & F1.2) -->
+    <section class="cozy-card px-4 sm:px-5 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🎯</span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hudGoalName" class="font-display font-bold text-base text-[#4A3B32]">Goal: Pay Off the Community Bridge (50,000 B)</span>
+            <span id="hudGoalPctBadge" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534]">0.0% Achieved</span>
+          </div>
+          <div id="hudGoalPaceText" class="text-xs font-semibold text-[#7A6558]">
+            Remaining to pay: 50,000 B • Target pace: 7,143 B/day across 7 days left
+          </div>
+        </div>
+      </div>
+      <div class="w-full md:w-72 h-4 bg-[#EFE6D1] rounded-full border-2 border-[#D8C7A8] overflow-hidden shrink-0">
+        <div id="hudGoalProgressBar" class="h-full bg-gradient-to-r from-[#6BCB77] to-[#45A352] transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2.5">
+      <button id="tabBtn-island" onclick="switchTab('island')" class="btn-cozy btn-yellow px-5 py-2.5 text-base flex items-center gap-2">
+        <span>🏝️</span> 1. Island Market &amp; Daily Tasks
+      </button>
+      <button id="tabBtn-loans" onclick="switchTab('loans')" class="btn-cozy btn-cream px-5 py-2.5 text-base flex items-center gap-2">
+        <span>🏦</span> 2. Loan Reality Check (0% vs. 19.99% APR)
+      </button>
+      <button id="tabBtn-sheets" onclick="switchTab('sheets')" class="btn-cozy btn-cream px-5 py-2.5 text-base flex items-center gap-2">
+        <span>📑</span> 3. Spreadsheet &amp; Coding Lab (Strand C3)
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ISLAND MARKET & DAILY TASKS                                    -->
+    <!-- ===================================================================== -->
+    <main id="tabPanel-island" class="space-y-5">
+
+      <!-- Daily Island Event & Mayor Barnaby Announcement Banner -->
+      <div class="wood-sign p-4 sm:p-5 flex flex-col md:flex-row items-center gap-4">
+        <!-- Mayor Barnaby SVG Portrait (Original Capybara in Sunhat) -->
+        <div class="w-20 h-20 rounded-2xl bg-[#FAF6EC] border-3 border-[#8C582B] flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <!-- Sky bg -->
+            <rect width="100" height="100" fill="#E4F8FD"/>
+            <!-- Capybara Body / Vest -->
+            <path d="M22 98 C22 76, 78 76, 78 98 Z" fill="#6BCB77" stroke="#4A3B32" stroke-width="3"/>
+            <path d="M42 78 L50 94 L58 78" fill="#FAF6EC" stroke="#4A3B32" stroke-width="2.5"/>
+            <!-- Capybara Head -->
+            <rect x="27" y="34" width="46" height="44" rx="20" fill="#B5835A" stroke="#4A3B32" stroke-width="3"/>
+            <!-- Ears -->
+            <circle cx="30" cy="36" r="7" fill="#9A6B43" stroke="#4A3B32" stroke-width="3"/>
+            <circle cx="70" cy="36" r="7" fill="#9A6B43" stroke="#4A3B32" stroke-width="3"/>
+            <!-- Snout -->
+            <ellipse cx="50" cy="62" rx="16" ry="12" fill="#D4A373" stroke="#4A3B32" stroke-width="2.5"/>
+            <circle cx="44" cy="58" r="2.2" fill="#4A3B32"/>
+            <circle cx="56" cy="58" r="2.2" fill="#4A3B32"/>
+            <path d="M46 66 Q50 70 54 66" stroke="#4A3B32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Chill Happy Eyes -->
+            <path d="M35 48 Q39 45 43 48" stroke="#4A3B32" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M57 48 Q61 45 65 48" stroke="#4A3B32" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Woven Sunhat -->
+            <ellipse cx="50" cy="32" rx="30" ry="7" fill="#FFD93D" stroke="#4A3B32" stroke-width="2.5"/>
+            <path d="M33 32 C35 18, 65 18, 67 32 Z" fill="#FFE680" stroke="#4A3B32" stroke-width="2.5"/>
+            <rect x="34" y="27" width="32" height="4" fill="#FF6B6B"/>
+          </svg>
+        </div>
+
+        <div class="flex-1 text-center md:text-left">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#4A3B32] text-[#FFD93D] text-xs font-extrabold uppercase tracking-wider">
+              Mayor Barnaby’s Island Broadcast
+            </span>
+            <span id="eventBadge" class="px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#4A3B32] text-xs font-extrabold">
+              ☀️ Clear Skies • Standard Rates
+            </span>
+          </div>
+          <p id="dailyEventText" class="text-base sm:text-lg font-bold leading-snug text-[#FFFDF8]">
+            "Welcome to Cozy Isle! It's Sunday—Pippa just arrived with fresh turnips. Plan your budget carefully to pay off our 50,000 Bell Community Bridge!"
+          </p>
+        </div>
+
+        <button onclick="generateAIDailyEvent()" id="aiEventBtn" class="btn-cozy btn-yellow px-4 py-2.5 text-sm shrink-0 flex items-center gap-1.5">
+          <span>✨</span> New AI Island Event
+        </button>
+      </div>
+
+      <!-- Main 2-Column Gameplay Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left Column (7 cols): Pippa's Root-Crop Stalk Market & Price Chart -->
+        <div class="lg:col-span-7 cozy-card p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#E5D7BE] pb-3">
+            <div class="flex items-center gap-3">
+              <!-- Pippa the Turnip Merchant SVG Portrait (Original Lop-Eared Bunny) -->
+              <div class="w-14 h-14 rounded-2xl bg-[#FFE8E8] border-2.5 border-[#D94848] flex items-center justify-center shrink-0 overflow-hidden">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <rect width="100" height="100" fill="#FFF2F2"/>
+                  <!-- Lop Ears -->
+                  <ellipse cx="26" cy="56" rx="8" ry="22" transform="rotate(15 26 56)" fill="#FFFDF8" stroke="#4A3B32" stroke-width="3"/>
+                  <ellipse cx="74" cy="56" rx="8" ry="22" transform="rotate(-15 74 56)" fill="#FFFDF8" stroke="#4A3B32" stroke-width="3"/>
+                  <!-- Apron Body -->
+                  <path d="M25 98 C25 76, 75 76, 75 98 Z" fill="#FF6B6B" stroke="#4A3B32" stroke-width="3"/>
+                  <!-- Bunny Head -->
+                  <circle cx="50" cy="48" r="22" fill="#FFFDF8" stroke="#4A3B32" stroke-width="3"/>
+                  <!-- Eyes & Pink Nose -->
+                  <circle cx="42" cy="46" r="3" fill="#4A3B32"/>
+                  <circle cx="58" cy="46" r="3" fill="#4A3B32"/>
+                  <ellipse cx="50" cy="52" rx="3.5" ry="2.5" fill="#FF8FA3"/>
+                  <path d="M46 56 Q50 60 54 56" stroke="#4A3B32" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <!-- Bandana -->
+                  <path d="M32 34 Q50 24 68 34" stroke="#6BCB77" stroke-width="6" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-xl font-bold text-[#4A3B32]">Pippa’s Stalk Market (Turnips)</h2>
+                <p id="marketSubtitle" class="text-xs sm:text-sm text-[#7A6558] font-bold">
+                  Sunday Buying Day! Turnips spoil if not sold by Saturday night.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-[#FFFDF8] border-2 border-[#E5D7BE] rounded-2xl px-3.5 py-2 text-right">
+              <div class="text-xs font-extrabold uppercase text-[#7A6558]">Today’s Price</div>
+              <div id="todayPriceDisplay" class="text-2xl font-display font-bold text-[#45A352]">100 B <span class="text-xs font-sans text-[#7A6558]">/ turnip</span></div>
+            </div>
+          </div>
+
+          <!-- Responsive Turnip Price Chart Canvas -->
+          <div class="bg-[#FFFDF8] border-2.5 border-[#E5D7BE] rounded-2xl p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
+              <span id="chartTitleLabel" class="text-xs font-extrabold uppercase tracking-wider text-[#7A6558]">Active Week Price Trend (Bells per Turnip)</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleChartScope()" id="chartScopeBtn" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E4F8FD] text-[#1E4E8C] border border-[#8EE3F5] cursor-pointer hover:brightness-95">
+                  Show All Weeks
+                </button>
+                <span id="roiBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE6D1] text-[#4A3B32]">
+                  Buy Price: —
+                </span>
+              </div>
+            </div>
+            <div class="w-full h-48 relative">
+              <canvas id="priceChartCanvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- Turnip Buy / Sell Trading Controls -->
+          <div id="turnipTradeBox" class="bg-[#EFE6D1]/70 border-2 border-[#DFCFAE] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="turnipQtySlider" class="font-display font-bold text-base text-[#4A3B32]" id="tradeActionTitle">
+                Buy Turnips (Sunday Wholesale):
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setTradeFraction(0.25)" class="btn-cozy btn-cream px-2.5 py-1 text-xs">25%</button>
+                <button onclick="setTradeFraction(0.50)" class="btn-cozy btn-cream px-2.5 py-1 text-xs">50%</button>
+                <button onclick="setTradeFraction(1.0)" class="btn-cozy btn-cream px-2.5 py-1 text-xs">Max</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="range" id="turnipQtySlider" min="0" max="100" value="0" oninput="updateTradePreview()" class="flex-1" />
+              <input type="number" id="turnipQtyInput" min="0" max="100" value="0" oninput="syncTradeSlider()" class="w-24 px-3 py-1.5 rounded-xl border-2 border-[#D8C7A8] bg-white font-display font-bold text-center text-[#4A3B32]" />
+            </div>
+
+            <!-- Live Grade 8 Math Equation Preview -->
+            <div id="tradeMathPreview" class="bg-white rounded-xl p-3 border border-[#E5D7BE] text-sm font-semibold text-[#4A3B32] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span>Select a quantity to see the unit rate &amp; percentage math!</span>
+              <span class="font-mono-code text-xs bg-[#FAF6EC] px-2 py-1 rounded border border-[#E5D7BE]">0 × 100 B = 0 B</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button id="executeTradeBtn" onclick="executeTurnipTrade()" class="btn-cozy btn-green flex-1 py-2.5 px-4 text-base">
+                Buy 0 Turnips
+              </button>
+              <button onclick="askSheldonHint('turnip')" class="btn-cozy btn-cream py-2.5 px-4 text-sm flex items-center gap-1.5">
+                <span>🐢</span> Ask Sheldon for a Math Hint
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Daily Island Tasks & Loan Repayment -->
+        <div class="lg:col-span-5 space-y-5">
+
+          <!-- Daily Island Jobs with Time Budget & Risk/Reward (6 Options) -->
+          <div class="cozy-card p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xl font-bold text-[#4A3B32]">Daily Island Jobs (6 Options)</h2>
+                <p class="text-xs text-[#7A6558] font-semibold">
+                  Budget your <strong>8-hour workday</strong> while weighing success rate &amp; Expected Value (EV)!
+                </p>
+              </div>
+              <span id="hoursRemainingPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFD93D] text-[#4A3B32] shrink-0">
+                8 / 8 hrs left
+              </span>
+            </div>
+
+            <!-- Visual 8-Hour Time Budget Bar -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-extrabold text-[#7A6558] uppercase">
+                <span>Daily Energy / Clock</span>
+                <span id="hoursUsedText">0 hrs used today</span>
+              </div>
+              <div class="grid grid-cols-8 gap-1" id="hoursClockBar">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- 6 Job Buttons -->
+            <div class="space-y-2 max-h-[360px] overflow-y-auto pr-1" id="dailyTasksContainer">
+              <!-- Populated dynamically by JS from JOBS catalog -->
+            </div>
+          </div>
+
+          <!-- Bridge & Home Loan Quick Payment + Advance Day -->
+          <div class="cozy-card p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold text-[#4A3B32]">Pay Toward Island Loan</h2>
+              <span id="loanModeMiniBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#A8E6CF] text-[#276749]">
+                0% Cozy APR
+              </span>
+            </div>
+
+            <div class="flex gap-2">
+              <input type="number" id="loanPaymentInput" min="0" step="500" value="2000" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#D8C7A8] bg-white font-display font-bold text-[#4A3B32]" />
+              <button onclick="payIslandLoan()" class="btn-cozy btn-yellow px-4 py-2 text-sm shrink-0">
+                Pay Loan
+              </button>
+            </div>
+
+            <div class="pt-2 border-t-2 border-[#E5D7BE]">
+              <button id="advanceDayBtn" onclick="advanceDay()" class="btn-cozy btn-green w-full py-3.5 px-5 text-lg flex items-center justify-center gap-2">
+                <span>🌅</span> Sleep &amp; Advance to Monday
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professor Sheldon's Live Math Coach & Transaction Receipt Strip -->
+      <div class="cozy-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center gap-4 bg-[#FFFDF9]">
+        <!-- Professor Sheldon SVG Portrait (Original Bespectacled Tortoise) -->
+        <div class="w-16 h-16 rounded-2xl bg-[#E6F4EA] border-2.5 border-[#45A352] flex items-center justify-center shrink-0 overflow-hidden">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <rect width="100" height="100" fill="#EDF7ED"/>
+            <!-- Cardigan -->
+            <path d="M22 98 C22 76, 78 76, 78 98 Z" fill="#8C582B" stroke="#4A3B32" stroke-width="3"/>
+            <path d="M40 78 L50 96 L60 78" fill="#FFD93D" stroke="#4A3B32" stroke-width="2"/>
+            <!-- Tortoise Neck & Head -->
+            <rect x="43" y="64" width="14" height="16" fill="#77B255" stroke="#4A3B32" stroke-width="2.5"/>
+            <ellipse cx="50" cy="48" rx="22" ry="18" fill="#88C057" stroke="#4A3B32" stroke-width="3"/>
+            <!-- Glasses -->
+            <circle cx="40" cy="46" r="8" fill="#FFFFFF" fill-opacity="0.6" stroke="#4A3B32" stroke-width="2.5"/>
+            <circle cx="60" cy="46" r="8" fill="#FFFFFF" fill-opacity="0.6" stroke="#4A3B32" stroke-width="2.5"/>
+            <line x1="48" y1="46" x2="52" y2="46" stroke="#4A3B32" stroke-width="2.5"/>
+            <circle cx="40" cy="46" r="2.5" fill="#4A3B32"/>
+            <circle cx="60" cy="46" r="2.5" fill="#4A3B32"/>
+            <path d="M43 56 Q50 60 57 56" stroke="#4A3B32" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-display font-bold text-base text-[#4A3B32]">Professor Sheldon’s Math Log</span>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#E4F8FD] text-[#2B6CB0]">Live Equation Breakdown</span>
+          </div>
+          <p id="sheldonCoachMessage" class="text-sm sm:text-base font-semibold text-[#4A3B32]">
+            "Greetings, mathematician! Notice how every action here uses proportional reasoning. Buy turnips on Sunday, and watch how the percentage change fluctuates each day!"
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: EXTENSION 1 — COMPOUND INTEREST "REALITY CHECK" (STRAND F1.4)  -->
+    <!-- ===================================================================== -->
+    <section id="tabPanel-loans" class="hidden space-y-5">
+      <div class="cozy-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#E5D7BE] pb-4">
+          <div class="flex items-center gap-3.5">
+            <!-- Finley the Banker SVG Portrait (Original Fox in Bowtie) -->
+            <div class="w-16 h-16 rounded-2xl bg-[#FFF4E5] border-2.5 border-[#D97706] flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <rect width="100" height="100" fill="#FFF8EB"/>
+                <!-- Suit -->
+                <path d="M22 98 C22 76, 78 76, 78 98 Z" fill="#2B4C7E" stroke="#4A3B32" stroke-width="3"/>
+                <polygon points="50,76 42,86 58,86" fill="#FF6B6B" stroke="#4A3B32" stroke-width="2"/>
+                <!-- Fox Ears -->
+                <polygon points="28,42 22,16 44,30" fill="#F97316" stroke="#4A3B32" stroke-width="3"/>
+                <polygon points="72,42 78,16 56,30" fill="#F97316" stroke="#4A3B32" stroke-width="3"/>
+                <!-- Fox Head -->
+                <path d="M26 46 Q50 24 74 46 Q74 70 50 74 Q26 70 26 46 Z" fill="#F97316" stroke="#4A3B32" stroke-width="3"/>
+                <!-- White Cheeks -->
+                <path d="M27 52 Q38 54 50 73 Q28 69 27 52 Z" fill="#FFFDF8"/>
+                <path d="M73 52 Q62 54 50 73 Q72 69 73 52 Z" fill="#FFFDF8"/>
+                <circle cx="40" cy="48" r="2.8" fill="#4A3B32"/>
+                <circle cx="60" cy="48" r="2.8" fill="#4A3B32"/>
+                <circle cx="50" cy="60" r="3.5" fill="#4A3B32"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-[#4A3B32]">Finley’s Loan Reality Check (Strand F1.4)</h2>
+              <p class="text-sm text-[#7A6558] font-semibold">
+                Why is Mayor Barnaby’s 0% island loan so special compared to a real-world 19.99% APR credit card or loan?
+              </p>
+            </div>
+          </div>
+
+          <!-- Mode Toggle Switch -->
+          <div class="flex items-center gap-2 bg-[#EFE6D1] p-1.5 rounded-2xl border-2 border-[#D8C7A8]">
+            <button id="modeCozyBtn" onclick="setInterestMode(false)" class="btn-cozy btn-green px-3.5 py-2 text-xs sm:text-sm">
+              🏝️ Cozy Mode (0% APR)
+            </button>
+            <button id="modeRealBtn" onclick="setInterestMode(true)" class="btn-cozy btn-cream px-3.5 py-2 text-xs sm:text-sm">
+              💳 Real-World Mode (19.99% APR)
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Loan Parameters -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 bg-[#FFFDF8] border-2.5 border-[#E5D7BE] rounded-2xl p-4 space-y-4">
+            <h3 class="font-display font-bold text-lg text-[#4A3B32]">Adjust Loan &amp; Monthly Payment</h3>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>Principal Loan Amount:</span>
+                <span id="simPrincipalLabel" class="text-[#D94848]">50,000 Bells</span>
+              </div>
+              <input type="range" id="simPrincipalSlider" min="10000" max="100000" step="5000" value="50000" oninput="updateLoanComparison()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>Monthly Payment Budget:</span>
+                <span id="simPaymentLabel" class="text-[#2B6CB0]">1,500 Bells / mo</span>
+              </div>
+              <input type="range" id="simPaymentSlider" min="900" max="10000" step="100" value="1500" oninput="updateLoanComparison()" class="w-full" />
+              <p class="text-xs text-[#7A6558] mt-1">
+                *Tip: At 19.99% APR on 50,000 B, first-month interest alone is <strong>833 B</strong>!
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#FAF6EC] border border-[#E5D7BE] text-xs space-y-1">
+              <div class="font-extrabold text-[#4A3B32]">Compound Interest Formula (Monthly):</div>
+              <div class="font-mono-code text-[#2B6CB0]">Monthly Rate (r) = 19.99% ÷ 12 = 1.6658%</div>
+              <div class="font-mono-code text-[#4A3B32]">New Balance = (Balance × 1.016658) - Payment</div>
+            </div>
+
+            <button onclick="askSheldonHint('loan')" class="btn-cozy btn-cream w-full py-2 text-sm flex items-center justify-center gap-1.5">
+              <span>🐢</span> Ask Sheldon to Explain This Comparison
+            </button>
+          </div>
+
+          <!-- Side-by-Side Comparison Cards & Visual Bar -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Cozy Island 0% Card -->
+              <div class="p-4 rounded-2xl bg-[#ECFDF5] border-2.5 border-[#6BCB77] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-lg text-[#276749]">🏝️ Mayor Barnaby (0%)</span>
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#6BCB77] text-white">0% APR</span>
+                </div>
+                <div class="text-sm font-semibold text-[#4A3B32]">
+                  Months to Pay Off: <strong id="cozyMonthsOut" class="text-lg font-display">34 mos</strong>
+                </div>
+                <div class="text-sm font-semibold text-[#4A3B32]">
+                  Total Interest Paid: <strong class="text-[#276749]">0 Bells</strong>
+                </div>
+                <div class="text-sm font-semibold text-[#4A3B32]">
+                  Total Cost: <strong id="cozyTotalOut">50,000 Bells</strong>
+                </div>
+              </div>
+
+              <!-- Real World 19.99% APR Card -->
+              <div class="p-4 rounded-2xl bg-[#FEF2F2] border-2.5 border-[#FF6B6B] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-lg text-[#9B2C2C]">💳 Credit Lender (19.99%)</span>
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#FF6B6B] text-white">19.99% APR</span>
+                </div>
+                <div class="text-sm font-semibold text-[#4A3B32]">
+                  Months to Pay Off: <strong id="realMonthsOut" class="text-lg font-display text-[#9B2C2C]">51 mos</strong>
+                </div>
+                <div class="text-sm font-semibold text-[#4A3B32]">
+                  Total Interest Paid: <strong id="realInterestOut" class="text-[#9B2C2C]">+25,412 Bells</strong>
+                </div>
+                <div class="text-sm font-semibold text-[#4A3B32]">
+                  Total Cost: <strong id="realTotalOut">75,412 Bells</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Stacked Bar Chart Comparing Principal vs Interest -->
+            <div class="bg-[#FFFDF8] border-2.5 border-[#E5D7BE] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-[#4A3B32]">Total Repayment Breakdown (Principal vs. Interest)</span>
+                <span id="extraInterestCallout" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FEE2E2] text-[#B91C1C]">
+                  +50.8% Extra Cost!
+                </span>
+              </div>
+
+              <!-- Bar 1: Cozy -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span>Cozy Isle Loan (0%)</span>
+                  <span id="barCozyLabel">50,000 B (100% Principal)</span>
+                </div>
+                <div class="w-full h-7 bg-[#EFE6D1] rounded-xl overflow-hidden flex">
+                  <div id="barCozyPrincipal" class="bg-[#6BCB77] h-full transition-all duration-300" style="width: 66%"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2: Real World -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span>Real-World Loan (19.99% APR)</span>
+                  <span id="barRealLabel">50,000 B Principal + 25,412 B Interest</span>
+                </div>
+                <div class="w-full h-7 bg-[#EFE6D1] rounded-xl overflow-hidden flex">
+                  <div id="barRealPrincipal" class="bg-[#6BCB77] h-full transition-all duration-300 flex items-center justify-center text-[11px] font-extrabold text-white" style="width: 66%">Principal</div>
+                  <div id="barRealInterest" class="bg-[#FF6B6B] h-full transition-all duration-300 flex items-center justify-center text-[11px] font-extrabold text-white" style="width: 34%">Interest</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: EXTENSION 2 — SPREADSHEET & CODING LAB (STRAND C3)             -->
+    <!-- ===================================================================== -->
+    <section id="tabPanel-sheets" class="hidden space-y-5">
+      <div class="cozy-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#E5D7BE] pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-2xl font-bold text-[#4A3B32]">Island Ledger &amp; Spreadsheet Formula Lab</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#8EE3F5] text-[#1E4E8C] text-xs font-extrabold">Ontario Strand C3 (Coding)</span>
+            </div>
+            <p class="text-sm text-[#7A6558] font-semibold">
+              Your live game actions automatically populate this ledger! Complete the spreadsheet formula challenges below or export your CSV to Google Sheets.
+            </p>
+          </div>
+
+          <button onclick="exportLedgerCSV()" class="btn-cozy btn-green px-4 py-2.5 text-sm shrink-0 flex items-center gap-2">
+            <span>📥</span> Export CSV for Google Sheets
+          </button>
+        </div>
+
+        <!-- Live Interactive Spreadsheet Table -->
+        <div class="overflow-x-auto rounded-2xl border-2.5 border-[#D3C7B2] bg-white">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr>
+                <th class="sheet-cell sheet-header w-10">#</th>
+                <th class="sheet-cell sheet-header">A: Day</th>
+                <th class="sheet-cell sheet-header">B: Turnip Price (B)</th>
+                <th class="sheet-cell sheet-header">C: % Change vs Sun</th>
+                <th class="sheet-cell sheet-header">D: Jobs Net (B)</th>
+                <th class="sheet-cell sheet-header">E: Hrs Worked</th>
+                <th class="sheet-cell sheet-header">F: Turnips Held</th>
+                <th class="sheet-cell sheet-header">G: Ending Cash (B)</th>
+              </tr>
+            </thead>
+            <tbody id="spreadsheetBody">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Coding / Formula Challenges -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Challenge 1: Percentage Change Formula -->
+          <div class="p-4 rounded-2xl bg-[#FFFDF8] border-2.5 border-[#E5D7BE] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309]">Challenge 1 • Cell C3</span>
+              <span id="c1Badge" class="text-xs font-bold text-[#7A6558]">Unsolved</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-[#4A3B32]">Percentage Change Formula</h3>
+            <p class="text-xs text-[#7A6558] font-semibold">
+              Sunday’s turnip price is in <code class="bg-[#EFE6D1] px-1 rounded">B2</code> and Monday’s price is in <code class="bg-[#EFE6D1] px-1 rounded">B3</code>. Which spreadsheet formula calculates Monday’s percentage gain or loss?
+            </p>
+            <select id="formulaChallenge1" onchange="checkFormulaChallenge(1)" class="w-full p-2 rounded-xl border-2 border-[#D8C7A8] bg-white font-mono-code text-xs">
+              <option value="">-- Choose Spreadsheet Formula --</option>
+              <option value="wrong1">=B3 - B2</option>
+              <option value="correct">=(B3 - B2) / B2</option>
+              <option value="wrong2">=B2 / B3 * 100</option>
+            </select>
+            <p id="c1Feedback" class="text-xs font-bold text-[#4A3B32]"></p>
+          </div>
+
+          <!-- Challenge 2: Conditional IF Logic for Saturday Spoilage -->
+          <div class="p-4 rounded-2xl bg-[#FFFDF8] border-2.5 border-[#E5D7BE] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-[#E4F8FD] text-[#2B6CB0]">Challenge 2 • Cell F8</span>
+              <span id="c2Badge" class="text-xs font-bold text-[#7A6558]">Unsolved</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-[#4A3B32]">Conditional Logic (<code class="font-mono-code">IF</code>)</h3>
+            <p class="text-xs text-[#7A6558] font-semibold">
+              In Cell <code class="bg-[#EFE6D1] px-1 rounded">A8</code> is the Day name, <code class="bg-[#EFE6D1] px-1 rounded">B8</code> is Price, and <code class="bg-[#EFE6D1] px-1 rounded">E8</code> is Turnips Held. If Day is "Saturday", unsold turnips spoil to 0!
+            </p>
+            <select id="formulaChallenge2" onchange="checkFormulaChallenge(2)" class="w-full p-2 rounded-xl border-2 border-[#D8C7A8] bg-white font-mono-code text-xs">
+              <option value="">-- Choose Conditional Formula --</option>
+              <option value="correct">=IF(A8="Saturday", 0, B8*E8)</option>
+              <option value="wrong1">=SUM(B8:E8)</option>
+              <option value="wrong2">=IF(B8&gt;100, "Sell", "Keep")</option>
+            </select>
+            <p id="c2Feedback" class="text-xs font-bold text-[#4A3B32]"></p>
+          </div>
+
+          <!-- Challenge 3: Total Weekly Task Income -->
+          <div class="p-4 rounded-2xl bg-[#FFFDF8] border-2.5 border-[#E5D7BE] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-[#ECFDF5] text-[#276749]">Challenge 3 • Cell D9</span>
+              <span id="c3Badge" class="text-xs font-bold text-[#7A6558]">Unsolved</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-[#4A3B32]">Aggregation (<code class="font-mono-code">SUM</code>)</h3>
+            <p class="text-xs text-[#7A6558] font-semibold">
+              Cells <code class="bg-[#EFE6D1] px-1 rounded">D2</code> through <code class="bg-[#EFE6D1] px-1 rounded">D8</code> hold your daily task earnings from Sunday to Saturday. How do you total the entire week?
+            </p>
+            <select id="formulaChallenge3" onchange="checkFormulaChallenge(3)" class="w-full p-2 rounded-xl border-2 border-[#D8C7A8] bg-white font-mono-code text-xs">
+              <option value="">-- Choose Aggregation Formula --</option>
+              <option value="wrong1">=AVERAGE(D2:D8)</option>
+              <option value="wrong2">=D2 + D8</option>
+              <option value="correct">=SUM(D2:D8)</option>
+            </select>
+            <p id="c3Feedback" class="text-xs font-bold text-[#4A3B32]"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 0: NEW GAME SETUP (1-3 WEEKS & FINANCIAL GOAL SETTING)          -->
+  <!-- ===================================================================== -->
+  <div id="setupModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="cozy-card max-w-xl w-full p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b-2 border-[#E5D7BE] pb-3">
+        <h2 class="text-2xl font-bold text-[#4A3B32]">🏝️ Start a New Island Economy Run</h2>
+        <button onclick="closeModal('setupModal')" class="btn-cozy btn-cream px-3 py-1 text-sm">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-[#4A3B32]">
+        <!-- 1. Playable Weeks Selector -->
+        <div class="space-y-2">
+          <label class="font-display font-bold text-base block">1. Choose Campaign Length (1–3 Playable Weeks):</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="selectSetupWeeks(1)" id="setupWeekBtn-1" class="btn-cozy btn-green py-2.5 px-3 text-sm">
+              1 Week<br><span class="text-xs font-sans font-normal">7 Days</span>
+            </button>
+            <button type="button" onclick="selectSetupWeeks(2)" id="setupWeekBtn-2" class="btn-cozy btn-cream py-2.5 px-3 text-sm">
+              2 Weeks<br><span class="text-xs font-sans font-normal">14 Days</span>
+            </button>
+            <button type="button" onclick="selectSetupWeeks(3)" id="setupWeekBtn-3" class="btn-cozy btn-cream py-2.5 px-3 text-sm">
+              3 Weeks<br><span class="text-xs font-sans font-normal">21 Days</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Financial Goal Selector (Strand F1.1) -->
+        <div class="space-y-2">
+          <label class="font-display font-bold text-base block">2. Set Your Financial Goal (Loan Target):</label>
+          <select id="setupGoalSelect" onchange="toggleCustomGoalInput()" class="w-full p-2.5 rounded-xl border-2 border-[#D8C7A8] bg-white font-display font-bold text-[#4A3B32]">
+            <option value="bridge">🌉 Pay Off the Community Bridge — 50,000 B</option>
+            <option value="greenhouse">🌿 Build a Cozy Greenhouse — 80,000 B</option>
+            <option value="museum">🏛️ Launch Island Museum Wing — 120,000 B</option>
+            <option value="custom">✨ Custom Goal Target...</option>
+          </select>
+
+          <div id="customGoalWrapper" class="hidden grid grid-cols-2 gap-2.5 pt-1">
+            <input type="text" id="customGoalNameInput" placeholder="Goal Name (e.g., Skatepark)" class="p-2 rounded-xl border-2 border-[#D8C7A8] bg-white font-semibold" />
+            <input type="number" id="customGoalAmountInput" min="10000" max="500000" step="5000" value="65000" placeholder="Bells" class="p-2 rounded-xl border-2 border-[#D8C7A8] bg-white font-display font-bold" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#FAF6EC] border border-[#E5D7BE] text-xs font-semibold text-[#7A6558]">
+          💡 <strong>Tip:</strong> Each day gives you <strong>8 hours</strong> to work multiple jobs. Higher-paying jobs take more time and carry lower success rates—check each job's <strong>Expected Value (EV)</strong>!
+        </div>
+
+        <button onclick="applySetupAndStart()" class="btn-cozy btn-green w-full py-3 text-base">
+          🚀 Start Island Simulation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: STUDENT FIELD GUIDE (SCAFFOLDED MATH CONCEPTS)               -->
+  <!-- ===================================================================== -->
+  <div id="fieldGuideModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="cozy-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b-2 border-[#E5D7BE] pb-3">
+        <h2 class="text-2xl font-bold text-[#4A3B32]">📘 Grade 8 Student Field Guide</h2>
+        <button onclick="closeModal('fieldGuideModal')" class="btn-cozy btn-coral px-3 py-1 text-sm">✕ Close</button>
+      </div>
+
+      <div class="space-y-3 text-sm text-[#4A3B32]">
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <h3 class="font-display font-bold text-base text-[#2B6CB0]">1. Percentage Change (Stalk Market)</h3>
+          <p class="mt-1">To find your percentage profit or loss on turnips:</p>
+          <p class="font-mono-code bg-[#FAF6EC] p-2 rounded mt-1 border border-[#E5D7BE]">
+            % Change = ((Sell Price − Buy Price) ÷ Buy Price) × 100
+          </p>
+          <p class="mt-1 text-xs text-[#7A6558]">Example: Buy at 100 B, sell at 145 B → (145 − 100) ÷ 100 = +0.45 = <strong>+45% profit</strong>!</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <h3 class="font-display font-bold text-base text-[#45A352]">2. Multipliers &amp; Percentage Discounts (Daily Tasks)</h3>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li><strong>200% Hot Item Bonus:</strong> Multiply base item value by <strong>2.0</strong>, then subtract material costs for Net Profit.</li>
+            <li><strong>20% Drop-Off Box Fee:</strong> Losing 20% means you keep <strong>80% (0.80)</strong> of the gross value.</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <h3 class="font-display font-bold text-base text-[#D94848]">3. Simple/0% Loans vs. Compound Interest</h3>
+          <p class="mt-1">On Cozy Isle, Mayor Barnaby charges <strong>0% interest</strong>—100% of every Bell you pay shrinks your debt. In the real world, lenders charge an <strong>Annual Percentage Rate (APR)</strong> compounded monthly, meaning interest is calculated on your remaining balance every single month!</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <h3 class="font-display font-bold text-base text-[#7E22CE]">4. Spreadsheet Conditional Statements (<code class="font-mono-code">IF</code>)</h3>
+          <p class="mt-1">An <code class="font-mono-code">IF</code> statement lets code make decisions: <code class="font-mono-code">=IF(test, value_if_true, value_if_false)</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ONTARIO GRADE 8 CURRICULUM ALIGNMENT (FOR TEACHERS)          -->
+  <!-- ===================================================================== -->
+  <div id="curriculumModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="cozy-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b-2 border-[#E5D7BE] pb-3">
+        <h2 class="text-2xl font-bold text-[#4A3B32]">🍁 Ontario Grade 8 Math Alignment</h2>
+        <button onclick="closeModal('curriculumModal')" class="btn-cozy btn-coral px-3 py-1 text-sm">✕ Close</button>
+      </div>
+
+      <div class="space-y-3 text-sm text-[#4A3B32]">
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <div class="font-extrabold text-[#45A352]">Strand B: Number (B1.4, B2.1, B2.3)</div>
+          <p class="mt-1">Students apply proportional reasoning, unit rates (Bells per turnip), percentage increases (200% Hot Items), and percentage decreases (20% Drop-Off Box fees) using mental math and estimation strategies.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <div class="font-extrabold text-[#2B6CB0]">Strand C: Algebra — Coding (C3.1, C3.2)</div>
+          <p class="mt-1">Students read and alter spreadsheet code involving conditional statements (<code class="font-mono-code">IF</code> logic for Saturday turnip spoilage) and dynamic cell references (<code class="font-mono-code">SUM</code>, percentage change formulas) to model financial outcomes.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE]">
+          <div class="font-extrabold text-[#D94848]">Strand F: Financial Literacy (F1.1, F1.2, F1.3, F1.4)</div>
+          <p class="mt-1">Students create a 7-day budget to achieve a 50,000 Bell community goal, evaluate risk vs. reward in the Stalk Market, and compare 0% interest loans against 19.99% APR compound interest debt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: END-OF-WEEK SUMMARY REPORT                                   -->
+  <!-- ===================================================================== -->
+  <div id="weekSummaryModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="cozy-card max-w-lg w-full p-6 space-y-4 text-center animate-pop">
+      <div class="text-5xl">🎉</div>
+      <h2 class="text-2xl font-bold text-[#4A3B32]">Week Complete on Cozy Isle!</h2>
+      <p id="summaryMessage" class="text-sm font-semibold text-[#7A6558]">
+        Here is how your financial strategy performed across the 7-day cycle.
+      </p>
+      <div id="summaryStatsBox" class="p-4 rounded-2xl bg-[#FFFDF8] border-2 border-[#E5D7BE] text-left space-y-1.5 text-sm font-bold">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="closeModal('weekSummaryModal'); switchTab('sheets');" class="btn-cozy btn-cream px-4 py-2.5 text-sm">
+          📑 Inspect Ledger &amp; Export CSV
+        </button>
+        <button onclick="closeModal('weekSummaryModal'); resetWeekSimulation();" class="btn-cozy btn-green px-5 py-2.5 text-sm">
+          🔄 Play Another Week
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & GEMINI AI INTEGRATION                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STATE MANAGEMENT & CURRICULUM SIMULATION DATA
+    // -------------------------------------------------------------------------
+    const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const apiKey = ""; // Runtime-injected Gemini API key
+
+    // Built-in randomized daily island events (ensures Advance Day & AI button always work offline)
+    const FALLBACK_EVENTS = [
+      { badge: "☀️ Clear Skies", text: "Sunny skies across Cozy Isle! Workshop crafting is steady at 200% Hot Item value.", craftMult: 2.0, dropoffFee: 0.20 },
+      { badge: "🌧️ Cozy Rainy Day", text: "A gentle rain brought rare fish to the river! Drop-off box fees dipped to 15% today.", craftMult: 2.1, dropoffFee: 0.15 },
+      { badge: "🎉 Island Craft Fest", text: "Tourists love handmade goods today! Hot Item crafting pays a boosted 240% bonus!", craftMult: 2.4, dropoffFee: 0.20 },
+      { badge: "🌬️ Breezy Market", text: "Strong island winds slowed overnight couriers—Drop-Off Box fees rose to 25% today.", craftMult: 1.9, dropoffFee: 0.25 },
+      { badge: "🌟 Meteor Shower", text: "Everyone stayed up wishing on stars! Crafting demand is up to 225% bonus value.", craftMult: 2.25, dropoffFee: 0.18 },
+      { badge: "🚚 Express Ferry", text: "The overnight ferry is running extra fast! Drop-Off Box fee is discounted to 10%!", craftMult: 2.0, dropoffFee: 0.10 }
+    ];
+
+    // 6 Risk vs. Reward Island Jobs with Time Budgeting (8 hrs/day)
+    const JOBS_CATALOG = [
+      {
+        id: "shell",
+        icon: "🐚",
+        name: "Shell Foraging & Beach Cleanup",
+        hours: 1,
+        cost: 0,
+        successRate: 1.0,
+        payout: 600,
+        salvage: 600,
+        failLabel: "None",
+        note: "100% safe baseline"
+      },
+      {
+        id: "dropoff",
+        icon: "📦",
+        name: "Overnight Drop-Off Box",
+        hours: 1,
+        cost: 0,
+        successRate: 1.0,
+        payout: 1440,
+        salvage: 1440,
+        failLabel: "20% fee deducted",
+        note: "1,800 B gross − 20% fee"
+      },
+      {
+        id: "fish",
+        icon: "🎣",
+        name: "River Fishing & Bug Catching",
+        hours: 2,
+        cost: 0,
+        successRate: 0.95,
+        payout: 1400,
+        salvage: 200,
+        failLabel: "Line snapped (+200 B)",
+        note: "95% success rate"
+      },
+      {
+        id: "craft",
+        icon: "🔨",
+        name: "Craft Hot Item (Workshop)",
+        hours: 3,
+        cost: 500,
+        successRate: 0.85,
+        payout: 3200,
+        salvage: 0,
+        failLabel: "Mishap (lose 500 B)",
+        note: "85% success • uses Hot Item bonus"
+      },
+      {
+        id: "pearl",
+        icon: "🦪",
+        name: "Deep-Sea Pearl Diving",
+        hours: 4,
+        cost: 1200,
+        successRate: 0.65,
+        payout: 6000,
+        salvage: 400,
+        failLabel: "Rough tide (+400 B)",
+        note: "65% success rate"
+      },
+      {
+        id: "fossil",
+        icon: "🦴",
+        name: "Rare Fossil Auction Flip",
+        hours: 5,
+        cost: 3000,
+        successRate: 0.45,
+        payout: 12500,
+        salvage: 800,
+        failLabel: "Low bid (+800 B)",
+        note: "45% success • high risk/reward"
+      }
+    ];
+
+    let pendingSetupWeeks = 1;
+
+    let gameState = {
+      totalWeeks: 1,
+      totalDays: 7,
+      goalName: "Pay Off the Community Bridge",
+      dayIndex: 0, // 0 .. totalDays - 1
+      bells: 10000,
+      debt: 50000,
+      initialDebt: 50000,
+      turnipsOwned: 0,
+      turnipBuyPrice: 100,
+      dailyPrices: [100, 88, 114, 148, 195, 76, 58],
+      hoursLeftToday: 8,
+      maxHoursPerDay: 8,
+      jobsDoneToday: 0,
+      jobCompletionsToday: {}, // { jobId: count } for daily checkmarks
+      showAllWeeksChart: false,
+      interestMode1999: false,
+      // Active modifiers from daily events
+      craftMultiplier: 2.0, // 200% default
+      dropoffFeeRate: 0.20, // 20% fee default
+      // Ledger rows for Spreadsheet Lab (Strand C3)
+      ledger: []
+    };
+    function generateRandomizedMarketCurve(buyPriceOverride = null) {
+      // Sunday buy price between 90 and 110 Bells
+      const buyPrice = buyPriceOverride || (Math.floor(Math.random() * 21) + 90);
+      const pattern = Math.floor(Math.random() * 3); // 0: Big Spike, 1: Steady Wave, 2: Early Peak
+      const prices = [buyPrice];
+
+      for (let d = 1; d <= 6; d++) {
+        let mult = 1.0;
+        if (pattern === 0) {
+          if (d === 1) mult = 0.80 + Math.random() * 0.15;
+          else if (d === 2) mult = 1.05 + Math.random() * 0.20;
+          else if (d === 3) mult = 1.45 + Math.random() * 0.35;
+          else if (d === 4) mult = 1.85 + Math.random() * 0.55;
+          else mult = 0.55 + Math.random() * 0.25;
+        } else if (pattern === 1) {
+          mult = d % 2 === 1 ? (0.85 + Math.random() * 0.20) : (1.20 + Math.random() * 0.35);
+        } else {
+          if (d === 1) mult = 1.15 + Math.random() * 0.25;
+          else if (d === 2) mult = 1.55 + Math.random() * 0.40;
+          else mult = 0.65 + Math.random() * 0.35;
+        }
+        prices.push(Math.max(40, Math.round(buyPrice * mult)));
+      }
+      return { buyPrice, prices };
+    }
+
+    function openSetupModal() {
+      pendingSetupWeeks = gameState.totalWeeks || 1;
+      selectSetupWeeks(pendingSetupWeeks);
+      openModal("setupModal");
+    }
+
+    function selectSetupWeeks(w) {
+      pendingSetupWeeks = w;
+      [1, 2, 3].forEach(num => {
+        const btn = document.getElementById(`setupWeekBtn-${num}`);
+        if (btn) {
+          btn.className = num === w ? "btn-cozy btn-green py-2.5 px-3 text-sm" : "btn-cozy btn-cream py-2.5 px-3 text-sm";
+        }
+      });
+    }
+
+    function quickSetWeeks(w) {
+      if (w === gameState.totalWeeks) return;
+      gameState.totalWeeks = w;
+      gameState.totalDays = w * 7;
+      if (gameState.dayIndex >= gameState.totalDays) {
+        gameState.dayIndex = gameState.totalDays - 1;
+      }
+      updateAllUI();
+      document.getElementById("sheldonCoachMessage").textContent =
+        `"Campaign length updated to ${w} week(s) (${gameState.totalDays} total days)! Keep playing smoothly through Week ${w}."`;
+    }
+
+    function toggleChartScope() {
+      gameState.showAllWeeksChart = !gameState.showAllWeeksChart;
+      drawTurnipPriceChart();
+    }
+
+    function toggleCustomGoalInput() {
+      const sel = document.getElementById("setupGoalSelect").value;
+      document.getElementById("customGoalWrapper").classList.toggle("hidden", sel !== "custom");
+    }
+
+    function applySetupAndStart() {
+      const goalSel = document.getElementById("setupGoalSelect").value;
+      let goalName = "Pay Off the Community Bridge";
+      let goalAmount = 50000;
+
+      if (goalSel === "greenhouse") {
+        goalName = "Build a Cozy Greenhouse";
+        goalAmount = 80000;
+      } else if (goalSel === "museum") {
+        goalName = "Launch Island Museum Wing";
+        goalAmount = 120000;
+      } else if (goalSel === "custom") {
+        const customName = document.getElementById("customGoalNameInput").value.trim();
+        const customAmt = parseInt(document.getElementById("customGoalAmountInput").value) || 65000;
+        goalName = customName || "Custom Island Project";
+        goalAmount = Math.max(10000, Math.min(500000, customAmt));
+      }
+
+      gameState.totalWeeks = pendingSetupWeeks;
+      gameState.totalDays = pendingSetupWeeks * 7;
+      gameState.goalName = goalName;
+      gameState.initialDebt = goalAmount;
+      gameState.debt = goalAmount;
+
+      closeModal("setupModal");
+      resetWeekSimulation(true);
+    }
+
+    function resetWeekSimulation(preserveConfig = false) {
+      const market = generateRandomizedMarketCurve();
+      if (!preserveConfig) {
+        gameState.totalWeeks = gameState.totalWeeks || 1;
+        gameState.totalDays = gameState.totalWeeks * 7;
+        gameState.initialDebt = gameState.initialDebt || 50000;
+        gameState.goalName = gameState.goalName || "Pay Off the Community Bridge";
+      }
+
+      gameState.dayIndex = 0;
+      gameState.bells = 10000;
+      gameState.debt = gameState.initialDebt;
+      gameState.turnipsOwned = 0;
+      gameState.turnipBuyPrice = market.buyPrice;
+      gameState.dailyPrices = market.prices;
+      gameState.hoursLeftToday = 8;
+      gameState.jobsDoneToday = 0;
+      gameState.jobCompletionsToday = {};
+      gameState.showAllWeeksChart = false;
+      gameState.craftMultiplier = 2.0;
+      gameState.dropoffFeeRate = 0.20;
+      gameState.ledger = [
+        {
+          dayLabel: "W1 Sun",
+          dayName: "Sunday",
+          price: market.buyPrice,
+          pctChange: 0,
+          taskNet: 0,
+          hoursUsed: 0,
+          turnipsHeld: 0,
+          endingCash: 10000
+        }
+      ];
+
+      document.getElementById("eventBadge").textContent = "🌱 Fresh Sunday Market";
+      document.getElementById("dailyEventText").textContent =
+        `"Happy Sunday! Pippa’s turnips are ${market.buyPrice} Bells each today. You have ${gameState.totalWeeks} week(s) (${gameState.totalDays} days) to reach your goal: ${gameState.goalName}!"`;
+      document.getElementById("sheldonCoachMessage").textContent =
+        `"New ${gameState.totalWeeks}-week run started! Turnips cost ${market.buyPrice} B each. You also have 8 hours each day to work jobs—check each job's Expected Value (EV) before choosing!"`;
+
+      updateAllUI();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. UI RENDERING & RESPONSIVE PRICE CHART
+    // -------------------------------------------------------------------------
+    function updateAllUI() {
+      const weekNum = Math.floor(gameState.dayIndex / 7) + 1;
+      const dayOfWeekIdx = gameState.dayIndex % 7;
+      const dayName = DAYS[dayOfWeekIdx];
+      const currentPrice = gameState.dailyPrices[dayOfWeekIdx];
+      const turnipValue = gameState.turnipsOwned * currentPrice;
+      const netWorth = gameState.bells + turnipValue - gameState.debt;
+
+      // Update Top HUD Pills
+      document.getElementById("hudWeekLabel").textContent = `Week ${weekNum} of ${gameState.totalWeeks}`;
+      document.getElementById("hudDayLabel").textContent = `Day ${gameState.dayIndex + 1}: ${dayName}`;
+      const headerWeekBadge = document.getElementById("headerWeekBadge");
+      if (headerWeekBadge) {
+        headerWeekBadge.textContent = `Week ${weekNum} of ${gameState.totalWeeks} • ${dayName} (Day ${gameState.dayIndex + 1} / ${gameState.totalDays})`;
+      }
+      [1, 2, 3].forEach(num => {
+        const hb = document.getElementById(`hdrWeekBtn-${num}`);
+        if (hb) {
+          hb.className = num === gameState.totalWeeks ? "btn-cozy btn-green px-2.5 py-1 text-xs" : "btn-cozy btn-cream px-2.5 py-1 text-xs";
+        }
+      });
+      document.getElementById("hudBells").textContent = `${gameState.bells.toLocaleString()} B`;
+      document.getElementById("hudTurnips").innerHTML = `${gameState.turnipsOwned} <span class="text-xs font-sans text-[#7A6558]">(${turnipValue.toLocaleString()} B)</span>`;
+      document.getElementById("hudDebt").textContent = `${gameState.debt.toLocaleString()} B`;
+      document.getElementById("hudNetWorth").textContent = `${netWorth >= 0 ? "+" : ""}${netWorth.toLocaleString()} B`;
+      document.getElementById("hudNetWorth").className = `text-lg sm:text-xl font-display font-bold ${netWorth >= 0 ? "text-[#45A352]" : "text-[#4A3B32]"}`;
+
+      // Update Financial Goal Progress Bar
+      const paidOff = Math.max(0, gameState.initialDebt - gameState.debt);
+      const goalPct = Math.min(100, (paidOff / gameState.initialDebt) * 100);
+      const daysRemaining = Math.max(1, gameState.totalDays - gameState.dayIndex);
+      const pacePerDay = Math.ceil(gameState.debt / daysRemaining);
+
+      document.getElementById("hudGoalName").textContent = `Goal: ${gameState.goalName} (${gameState.initialDebt.toLocaleString()} B)`;
+      document.getElementById("hudGoalPctBadge").textContent = `${goalPct.toFixed(1)}% Achieved`;
+      document.getElementById("hudGoalProgressBar").style.width = `${goalPct}%`;
+      document.getElementById("hudGoalPaceText").textContent =
+        gameState.debt <= 0
+          ? `🎉 Goal complete! You paid off all ${gameState.initialDebt.toLocaleString()} Bells!`
+          : `Remaining: ${gameState.debt.toLocaleString()} B • Pace needed: ${pacePerDay.toLocaleString()} B/day (${daysRemaining} day(s) left)`;
+
+      // Update Stalk Market Header
+      document.getElementById("todayPriceDisplay").innerHTML =
+        `${currentPrice} B <span class="text-xs font-sans text-[#7A6558]">/ turnip</span>`;
+
+      if (dayOfWeekIdx === 0) {
+        document.getElementById("marketSubtitle").textContent = `Week ${weekNum} Sunday Buying Day! Stock up on turnips before Monday.`;
+        document.getElementById("roiBadge").textContent = `Sunday Buy Price: ${currentPrice} B`;
+        document.getElementById("roiBadge").className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309]";
+      } else {
+        const pctDiff = (((currentPrice - gameState.turnipBuyPrice) / gameState.turnipBuyPrice) * 100).toFixed(1);
+        const sign = pctDiff >= 0 ? "+" : "";
+        document.getElementById("marketSubtitle").textContent =
+          dayOfWeekIdx === 6
+            ? "⚠️ SATURDAY! Any unsold turnips will spoil tonight!"
+            : "Weekday Selling Market: Compare today’s price against Sunday’s cost.";
+        document.getElementById("roiBadge").textContent = `Bought @ ${gameState.turnipBuyPrice} B (${sign}${pctDiff}%)`;
+        document.getElementById("roiBadge").className = `text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+          pctDiff >= 0 ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#FEE2E2] text-[#991B1B]"
+        }`;
+      }
+
+      // Configure Turnip Slider Limits (Buy on Sunday, Sell Mon-Sat)
+      const slider = document.getElementById("turnipQtySlider");
+      const numInput = document.getElementById("turnipQtyInput");
+      if (dayOfWeekIdx === 0) {
+        const maxBuy = Math.floor(gameState.bells / currentPrice);
+        document.getElementById("tradeActionTitle").textContent = "Buy Turnips (Sunday Wholesale):";
+        slider.max = maxBuy;
+        numInput.max = maxBuy;
+        slider.value = Math.min(parseInt(slider.value) || 0, maxBuy);
+        numInput.value = slider.value;
+      } else {
+        document.getElementById("tradeActionTitle").textContent = `Sell Turnips (${dayName} Market):`;
+        slider.max = gameState.turnipsOwned;
+        numInput.max = gameState.turnipsOwned;
+        slider.value = Math.min(parseInt(slider.value) || 0, gameState.turnipsOwned);
+        numInput.value = slider.value;
+      }
+      updateTradePreview();
+
+      // Update 8-Hour Time Budget & 6 Jobs List
+      renderJobsPanel();
+
+      // Advance Day Button Label
+      const advBtn = document.getElementById("advanceDayBtn");
+      if (gameState.dayIndex < gameState.totalDays - 1) {
+        const nextDayIdx = gameState.dayIndex + 1;
+        const nextWeekNum = Math.floor(nextDayIdx / 7) + 1;
+        const nextDayName = DAYS[nextDayIdx % 7];
+        const nextDayNum = nextDayIdx + 1;
+        if (nextDayIdx % 7 === 0) {
+          advBtn.innerHTML = `<span>🌅</span> Sleep &amp; Advance to Week ${nextWeekNum}: ${nextDayName} (Day ${nextDayNum})`;
+        } else {
+          advBtn.innerHTML = `<span>🌅</span> Sleep &amp; Advance to ${nextDayName} (Day ${nextDayNum})`;
+        }
+      } else {
+        advBtn.innerHTML = `<span>🏁</span> Finish Final Day &amp; View Report`;
+      }
+
+      // Draw Responsive Chart & Update Spreadsheet Table
+      drawTurnipPriceChart();
+      renderSpreadsheetTable();
+    }
+
+    function renderJobsPanel() {
+      const hoursLeft = gameState.hoursLeftToday;
+      const hoursUsed = gameState.maxHoursPerDay - hoursLeft;
+      document.getElementById("hoursRemainingPill").textContent = `${hoursLeft} / 8 hrs left`;
+      document.getElementById("hoursRemainingPill").className =
+        `px-3 py-1 rounded-full text-xs font-extrabold shrink-0 ${hoursLeft > 0 ? "bg-[#FFD93D] text-[#4A3B32]" : "bg-[#FEE2E2] text-[#991B1B]"}`;
+      document.getElementById("hoursUsedText").textContent = `${hoursUsed} hrs used today`;
+
+      // Render 8 clock blocks
+      let clockHtml = "";
+      for (let i = 0; i < 8; i++) {
+        clockHtml += `<div class="h-3 rounded-full border border-[#4A3B32]/20 ${i < hoursLeft ? "bg-[#6BCB77]" : "bg-[#E5D7BE]"}"></div>`;
+      }
+      document.getElementById("hoursClockBar").innerHTML = clockHtml;
+
+      // Render 6 jobs with live Expected Value (EV) & dynamic event modifiers
+      const container = document.getElementById("dailyTasksContainer");
+      let html = "";
+      JOBS_CATALOG.forEach(job => {
+        let payout = job.payout;
+        if (job.id === "craft") {
+          payout = Math.round(1600 * gameState.craftMultiplier);
+        } else if (job.id === "dropoff") {
+          payout = Math.round(1800 * (1 - gameState.dropoffFeeRate));
+        }
+
+        const ev = Math.round(job.successRate * payout + (1 - job.successRate) * job.salvage - job.cost);
+        const canAfford = gameState.bells >= job.cost;
+        const hasTime = hoursLeft >= job.hours;
+        const disabled = !canAfford || !hasTime;
+        const successPct = Math.round(job.successRate * 100);
+        const riskColor = successPct >= 95 ? "bg-[#DCFCE7] text-[#166534]" : successPct >= 75 ? "bg-[#FEF3C7] text-[#B45309]" : "bg-[#FEE2E2] text-[#991B1B]";
+        const doneCount = gameState.jobCompletionsToday[job.id] || 0;
+        const doneBadge = doneCount > 0
+          ? `<span class="px-1.5 py-0.5 rounded-full bg-[#6BCB77] text-white text-[10px] font-extrabold shrink-0">✓ Done${doneCount > 1 ? ` ×${doneCount}` : ""}</span>`
+          : "";
+
+        html += `
+          <button onclick="performJob('${job.id}')" ${disabled ? "disabled" : ""}
+            class="w-full text-left p-3 rounded-2xl border-2 ${doneCount > 0 ? "border-[#6BCB77] bg-[#F2FCF4]" : "border-[#E5D7BE] bg-[#FFFDF8]"} ${disabled ? "opacity-50 cursor-not-allowed" : "hover:border-[#6BCB77] cursor-pointer"} transition space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xl shrink-0">${job.icon}</span>
+                <span class="font-display font-bold text-sm text-[#4A3B32] truncate">${job.name}</span>
+                ${doneBadge}
+              </div>
+              <span class="px-2 py-0.5 rounded-lg bg-[#E4F8FD] text-[#2B6CB0] font-display font-bold text-xs shrink-0">
+                +${payout.toLocaleString()} B
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-[#7A6558]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-[#EFE6D1] text-[#4A3B32]">⏱ ${job.hours}h</span>
+                <span class="px-1.5 py-0.5 rounded ${riskColor}">${successPct}% OK</span>
+                ${job.cost > 0 ? `<span class="px-1.5 py-0.5 rounded bg-[#FFE4E6] text-[#9F1239]">Cost: ${job.cost.toLocaleString()} B</span>` : `<span class="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">0 B Cost</span>`}
+              </div>
+              <span class="font-mono-code text-[#45A352]">EV: ${ev >= 0 ? "+" : ""}${ev.toLocaleString()} B</span>
+            </div>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function drawTurnipPriceChart() {
+      const canvas = document.getElementById("priceChartCanvas");
+      if (!canvas) return;
+      const container = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = container.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const padL = 42, padR = 20, padT = 18, padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const scopeBtn = document.getElementById("chartScopeBtn");
+      const titleLabel = document.getElementById("chartTitleLabel");
+      if (scopeBtn) {
+        scopeBtn.textContent = gameState.showAllWeeksChart ? "Show Active Week" : "Show All Weeks";
+        scopeBtn.style.display = gameState.totalWeeks > 1 || gameState.ledger.length > 7 ? "inline-block" : "none";
+      }
+
+      if (gameState.showAllWeeksChart && gameState.ledger.length > 0) {
+        if (titleLabel) titleLabel.textContent = `All Weeks Price History (${gameState.ledger.length} Days)`;
+        const prices = gameState.ledger.map(r => r.price);
+        const maxVal = Math.max(220, ...prices) + 20;
+
+        ctx.strokeStyle = "#EFE6D1";
+        ctx.lineWidth = 1.5;
+        ctx.font = "700 11px Nunito, sans-serif";
+        ctx.fillStyle = "#7A6558";
+        ctx.textAlign = "right";
+        for (let i = 0; i <= 4; i++) {
+          const val = Math.round((maxVal / 4) * i);
+          const y = padT + plotH - (val / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillText(`${val}B`, padL - 6, y + 4);
+        }
+
+        const stepX = prices.length > 1 ? plotW / (prices.length - 1) : plotW;
+        ctx.strokeStyle = "#2B6CB0";
+        ctx.lineWidth = 3;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        prices.forEach((p, idx) => {
+          const x = padL + idx * stepX;
+          const y = padT + plotH - (p / maxVal) * plotH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        prices.forEach((p, idx) => {
+          const x = padL + idx * stepX;
+          const y = padT + plotH - (p / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.arc(x, y, idx === prices.length - 1 ? 5.5 : 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = idx === prices.length - 1 ? "#FFD93D" : "#6BCB77";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#4A3B32";
+          ctx.stroke();
+
+          if (prices.length <= 10 || idx % 2 === 0 || idx === prices.length - 1) {
+            ctx.fillStyle = "#7A6558";
+            ctx.font = "700 10px Nunito, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(gameState.ledger[idx].dayLabel, x, h - 8);
+          }
+        });
+        return;
+      }
+
+      const weekNum = Math.floor(gameState.dayIndex / 7) + 1;
+      if (titleLabel) titleLabel.textContent = `Week ${weekNum} Price Trend (Bells per Turnip)`;
+
+      const dayOfWeekIdx = gameState.dayIndex % 7;
+      // Determine Y-axis bounds across unlocked days of current week + baseline
+      const revealedPrices = gameState.dailyPrices.slice(0, dayOfWeekIdx + 1);
+      const maxVal = Math.max(220, ...revealedPrices) + 20;
+      const minVal = 0;
+
+      // Grid lines
+      ctx.strokeStyle = "#EFE6D1";
+      ctx.lineWidth = 1.5;
+      ctx.font = "700 11px Nunito, sans-serif";
+      ctx.fillStyle = "#7A6558";
+      ctx.textAlign = "right";
+
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round((maxVal / 4) * i);
+        const y = padT + plotH - (val / maxVal) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(`${val}B`, padL - 6, y + 4);
+      }
+
+      // Sunday Buy Price Reference Dashed Line
+      const buyY = padT + plotH - (gameState.turnipBuyPrice / maxVal) * plotH;
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "#F59E0B";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(padL, buyY);
+      ctx.lineTo(w - padR, buyY);
+      ctx.stroke();
+      ctx.restore();
+
+      // X-axis Day Labels
+      ctx.textAlign = "center";
+      const stepX = plotW / 6;
+      DAYS.forEach((day, idx) => {
+        const x = padL + idx * stepX;
+        ctx.fillStyle = idx === dayOfWeekIdx ? "#4A3B32" : "#9C897B";
+        ctx.font = idx === dayOfWeekIdx ? "800 11px Nunito, sans-serif" : "600 11px Nunito, sans-serif";
+        ctx.fillText(day.slice(0, 3), x, h - 8);
+      });
+
+      // Plot Line for Unlocked Days
+      ctx.strokeStyle = "#45A352";
+      ctx.lineWidth = 3.5;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      revealedPrices.forEach((p, idx) => {
+        const x = padL + idx * stepX;
+        const y = padT + plotH - (p / maxVal) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Plot Points & Value Tags
+      revealedPrices.forEach((p, idx) => {
+        const x = padL + idx * stepX;
+        const y = padT + plotH - (p / maxVal) * plotH;
+
+        ctx.beginPath();
+        ctx.arc(x, y, idx === dayOfWeekIdx ? 6.5 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 ? "#FFD93D" : p >= gameState.turnipBuyPrice ? "#6BCB77" : "#FF6B6B";
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#4A3B32";
+        ctx.stroke();
+
+        ctx.fillStyle = "#4A3B32";
+        ctx.font = "800 11px Nunito, sans-serif";
+        ctx.fillText(`${p}`, x, y - 10);
+      });
+    }
+
+    window.addEventListener("resize", drawTurnipPriceChart);
+
+    // -------------------------------------------------------------------------
+    // 4. STALK MARKET & DAILY WORK ACTIONS
+    // -------------------------------------------------------------------------
+    function setTradeFraction(fraction) {
+      const slider = document.getElementById("turnipQtySlider");
+      const maxVal = parseInt(slider.max) || 0;
+      const qty = Math.floor(maxVal * fraction);
+      slider.value = qty;
+      document.getElementById("turnipQtyInput").value = qty;
+      updateTradePreview();
+    }
+
+    function syncTradeSlider() {
+      const slider = document.getElementById("turnipQtySlider");
+      const input = document.getElementById("turnipQtyInput");
+      let val = Math.max(0, Math.min(parseInt(slider.max) || 0, parseInt(input.value) || 0));
+      input.value = val;
+      slider.value = val;
+      updateTradePreview();
+    }
+
+    function updateTradePreview() {
+      const qty = parseInt(document.getElementById("turnipQtySlider").value) || 0;
+      document.getElementById("turnipQtyInput").value = qty;
+      const dayOfWeekIdx = gameState.dayIndex % 7;
+      const price = gameState.dailyPrices[dayOfWeekIdx];
+      const total = qty * price;
+      const previewEl = document.getElementById("tradeMathPreview");
+      const btn = document.getElementById("executeTradeBtn");
+
+      if (dayOfWeekIdx === 0) {
+        btn.textContent = `Buy ${qty} Turnips (${total.toLocaleString()} B)`;
+        btn.disabled = qty <= 0 || total > gameState.bells;
+        previewEl.innerHTML = `
+          <span>Cost: <strong>${qty} turnips × ${price} B/turnip</strong></span>
+          <span class="font-mono-code text-xs bg-[#FAF6EC] px-2 py-1 rounded border border-[#E5D7BE]">
+            ${gameState.bells.toLocaleString()} − ${total.toLocaleString()} = ${(gameState.bells - total).toLocaleString()} B left
+          </span>
+        `;
+      } else {
+        const costBasis = qty * gameState.turnipBuyPrice;
+        const profit = total - costBasis;
+        const pct = costBasis > 0 ? ((profit / costBasis) * 100).toFixed(1) : "0.0";
+        const sign = profit >= 0 ? "+" : "";
+        btn.textContent = `Sell ${qty} Turnips (+${total.toLocaleString()} B)`;
+        btn.disabled = qty <= 0 || qty > gameState.turnipsOwned;
+        previewEl.innerHTML = `
+          <span>Revenue: <strong>${total.toLocaleString()} B</strong> (${sign}${profit.toLocaleString()} B / <strong>${sign}${pct}%</strong>)</span>
+          <span class="font-mono-code text-xs bg-[#FAF6EC] px-2 py-1 rounded border border-[#E5D7BE]">
+            (${price} − ${gameState.turnipBuyPrice}) ÷ ${gameState.turnipBuyPrice} = ${sign}${pct}%
+          </span>
+        `;
+      }
+    }
+
+    function executeTurnipTrade() {
+      const qty = parseInt(document.getElementById("turnipQtySlider").value) || 0;
+      if (qty <= 0) return;
+      const dayOfWeekIdx = gameState.dayIndex % 7;
+      const price = gameState.dailyPrices[dayOfWeekIdx];
+      const total = qty * price;
+
+      if (dayOfWeekIdx === 0) {
+        if (total > gameState.bells) return;
+        gameState.bells -= total;
+        gameState.turnipsOwned += qty;
+        document.getElementById("sheldonCoachMessage").textContent =
+          `"Great purchase! You bought ${qty} turnips at ${price} B each (${qty} × ${price} = ${total.toLocaleString()} B). That ${price} B is your unit cost basis!"`;
+      } else {
+        if (qty > gameState.turnipsOwned) return;
+        const costBasis = qty * gameState.turnipBuyPrice;
+        const profit = total - costBasis;
+        const pct = ((profit / costBasis) * 100).toFixed(1);
+        gameState.bells += total;
+        gameState.turnipsOwned -= qty;
+        document.getElementById("sheldonCoachMessage").textContent =
+          `"Trade complete! Selling ${qty} turnips at ${price} B yielded ${total.toLocaleString()} B. Compared to your ${gameState.turnipBuyPrice} B purchase price, that's a ${profit >= 0 ? "+" : ""}${pct}% return!"`;
+      }
+
+      // Sync current day's ledger row
+      const row = gameState.ledger[gameState.dayIndex];
+      row.turnipsHeld = gameState.turnipsOwned;
+      row.endingCash = gameState.bells;
+
+      document.getElementById("turnipQtySlider").value = 0;
+      updateAllUI();
+    }
+
+    let toastTimer = null;
+    function showJobToast(succeeded, job, net, earned, ev) {
+      const toast = document.getElementById("jobToast");
+      const inner = document.getElementById("jobToastInner");
+      const icon = document.getElementById("jobToastIcon");
+      const title = document.getElementById("jobToastTitle");
+      const body = document.getElementById("jobToastBody");
+      const math = document.getElementById("jobToastMath");
+      if (!toast || !inner) return;
+
+      if (succeeded) {
+        inner.className = "relative overflow-hidden rounded-2xl border-3 p-4 shadow-2xl flex items-center gap-3.5 toast-animate bg-[#ECFDF5] border-[#45A352] text-[#166534]";
+        icon.className = "w-12 h-12 rounded-2xl bg-[#6BCB77] text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow-md";
+        icon.textContent = "✓";
+        title.textContent = `SUCCESS! ✓ ${job.name} Complete!`;
+        body.textContent = `${earned >= 0 ? "+" : ""}${earned.toLocaleString()} B earned • -${job.hours} hr used • Net: ${net >= 0 ? "+" : ""}${net.toLocaleString()} B`;
+        math.textContent = `Math: Revenue ${earned.toLocaleString()} − Cost ${job.cost.toLocaleString()} = ${net >= 0 ? "+" : ""}${net.toLocaleString()} B`;
+        // Spawn festive CSS confetti dots
+        const colors = ["#FFD93D", "#6BCB77", "#FF6B6B", "#8EE3F5", "#A855F7"];
+        for (let i = 0; i < 10; i++) {
+          const dot = document.createElement("span");
+          dot.className = "confetti-dot";
+          dot.style.backgroundColor = colors[i % colors.length];
+          dot.style.left = `${10 + Math.random() * 80}%`;
+          dot.style.top = `${50 + Math.random() * 30}%`;
+          inner.appendChild(dot);
+          setTimeout(() => dot.remove(), 850);
+        }
+      } else {
+        inner.className = "relative overflow-hidden rounded-2xl border-3 p-4 shadow-2xl flex items-center gap-3.5 toast-animate bg-[#FFFBEB] border-[#D97706] text-[#92400E]";
+        icon.className = "w-12 h-12 rounded-2xl bg-[#F59E0B] text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow-md";
+        icon.textContent = "!";
+        title.textContent = `Oof! Close Call — Salvage Recovered`;
+        body.textContent = `${job.failLabel} • -${job.hours} hr used • Net: ${net >= 0 ? "+" : ""}${net.toLocaleString()} B`;
+        math.textContent = `Expected Value (EV) tip: ${ev >= 0 ? "+" : ""}${ev.toLocaleString()} B avg per try`;
+      }
+
+      toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3600);
+    }
+
+    function performJob(jobId) {
+      const job = JOBS_CATALOG.find(j => j.id === jobId);
+      if (!job) return;
+      if (gameState.hoursLeftToday < job.hours || gameState.bells < job.cost) return;
+
+      let payout = job.payout;
+      if (job.id === "craft") {
+        payout = Math.round(1600 * gameState.craftMultiplier);
+      } else if (job.id === "dropoff") {
+        payout = Math.round(1800 * (1 - gameState.dropoffFeeRate));
+      }
+
+      const ev = Math.round(job.successRate * payout + (1 - job.successRate) * job.salvage - job.cost);
+      const roll = Math.random();
+      const succeeded = roll <= job.successRate;
+
+      // Deduct upfront cost & time
+      gameState.bells -= job.cost;
+      gameState.hoursLeftToday -= job.hours;
+      gameState.jobsDoneToday += 1;
+      gameState.jobCompletionsToday[job.id] = (gameState.jobCompletionsToday[job.id] || 0) + 1;
+
+      const earned = succeeded ? payout : job.salvage;
+      gameState.bells += earned;
+      const net = earned - job.cost;
+
+      // Update Ledger
+      const row = gameState.ledger[gameState.dayIndex];
+      row.taskNet += net;
+      row.hoursUsed += job.hours;
+      row.endingCash = gameState.bells;
+
+      const pct = Math.round(job.successRate * 100);
+      const failPct = 100 - pct;
+      const outcomeBanner = succeeded ? "✅ SUCCESS!" : "⚠️ SETBACK!";
+      document.getElementById("sheldonCoachMessage").textContent =
+        `${outcomeBanner} ${job.name} (${job.hours}h): Cost ${job.cost.toLocaleString()} B, received +${earned.toLocaleString()} B (${net >= 0 ? "+" : ""}${net.toLocaleString()} B net). Expected Value math: (${pct}% × ${payout.toLocaleString()}) + (${failPct}% × ${job.salvage.toLocaleString()}) − ${job.cost.toLocaleString()} = ${ev >= 0 ? "+" : ""}${ev.toLocaleString()} B EV!`;
+
+      showJobToast(succeeded, job, net, earned, ev);
+      updateAllUI();
+    }
+
+    function payIslandLoan() {
+      const input = document.getElementById("loanPaymentInput");
+      let amount = parseInt(input.value) || 0;
+      if (amount <= 0) return;
+      amount = Math.min(amount, gameState.bells, gameState.debt);
+      if (amount <= 0) {
+        document.getElementById("sheldonCoachMessage").textContent =
+          `"You either have 0 Bells in your pouch or your loan is already completely paid off!"`;
+        return;
+      }
+
+      gameState.bells -= amount;
+      gameState.debt -= amount;
+      const pctPaid = (((gameState.initialDebt - gameState.debt) / gameState.initialDebt) * 100).toFixed(1);
+
+      const row = gameState.ledger[gameState.dayIndex];
+      row.endingCash = gameState.bells;
+
+      document.getElementById("sheldonCoachMessage").textContent =
+        `"Wonderful! You paid ${amount.toLocaleString()} Bells toward ${gameState.goalName}. Remaining debt: ${gameState.debt.toLocaleString()} B (${pctPaid}% achieved!)."`;
+      updateAllUI();
+    }
+
+    function advanceDay() {
+      // Check Final Day End of Run
+      if (gameState.dayIndex >= gameState.totalDays - 1) {
+        let spoiledLoss = 0;
+        if (gameState.turnipsOwned > 0) {
+          spoiledLoss = gameState.turnipsOwned * gameState.turnipBuyPrice;
+          gameState.turnipsOwned = 0;
+          gameState.ledger[gameState.dayIndex].turnipsHeld = 0;
+        }
+        const netWorth = gameState.bells - gameState.debt;
+        const goalPct = Math.min(100, ((gameState.initialDebt - gameState.debt) / gameState.initialDebt) * 100).toFixed(1);
+        document.getElementById("summaryStatsBox").innerHTML = `
+          <div>🎯 Goal (${gameState.goalName}): <span class="text-[#2B6CB0]">${goalPct}% Paid Off</span></div>
+          <div>💰 Ending Cash in Pouch: <span class="text-[#2B6CB0]">${gameState.bells.toLocaleString()} B</span></div>
+          <div>🌉 Remaining Loan Debt: <span class="text-[#D94848]">${gameState.debt.toLocaleString()} B</span></div>
+          <div>🌱 Spoiled Turnips Final Night: <span class="text-[#D94848]">${spoiledLoss > 0 ? `Lost ${spoiledLoss.toLocaleString()} B cost basis!` : "0 (All sold in time!)"}</span></div>
+          <div class="pt-2 border-t border-[#E5D7BE]">📊 Final Net Worth: <span class="text-[#45A352]">${netWorth >= 0 ? "+" : ""}${netWorth.toLocaleString()} B</span></div>
+        `;
+        openModal("weekSummaryModal");
+        return;
+      }
+
+      // Spoil turnips if leaving Saturday into a new Sunday
+      let spoilNote = "";
+      if (gameState.dayIndex % 7 === 6 && gameState.turnipsOwned > 0) {
+        const lostBasis = gameState.turnipsOwned * gameState.turnipBuyPrice;
+        gameState.turnipsOwned = 0;
+        spoilNote = ` ⚠️ Unsold Saturday turnips spoiled (lost ${lostBasis.toLocaleString()} B cost basis)!`;
+      }
+
+      // Advance to next day
+      gameState.dayIndex += 1;
+      gameState.hoursLeftToday = 8;
+      gameState.jobsDoneToday = 0;
+      gameState.jobCompletionsToday = {};
+
+      const weekNum = Math.floor(gameState.dayIndex / 7) + 1;
+      const dayOfWeekIdx = gameState.dayIndex % 7;
+
+      // Fresh market curve on new Sunday
+      if (dayOfWeekIdx === 0) {
+        const newMarket = generateRandomizedMarketCurve();
+        gameState.turnipBuyPrice = newMarket.buyPrice;
+        gameState.dailyPrices = newMarket.prices;
+      }
+
+      // Apply daily compound interest if Real-World Mode is toggled on!
+      let interestNote = "";
+      if (gameState.interestMode1999 && gameState.debt > 0) {
+        const dailyInterest = Math.round(gameState.debt * 0.005);
+        gameState.debt += dailyInterest;
+        interestNote = ` ⚠️ Real-World Credit Mode added +${dailyInterest.toLocaleString()} B in interest overnight!`;
+      }
+
+      const dayName = DAYS[dayOfWeekIdx];
+      const todayPrice = gameState.dailyPrices[dayOfWeekIdx];
+      const pctChange = dayOfWeekIdx === 0 ? 0 : parseFloat((((todayPrice - gameState.turnipBuyPrice) / gameState.turnipBuyPrice) * 100).toFixed(1));
+
+      gameState.ledger.push({
+        dayLabel: `W${weekNum} ${dayName.slice(0, 3)}`,
+        dayName: dayName,
+        price: todayPrice,
+        pctChange: pctChange,
+        taskNet: 0,
+        hoursUsed: 0,
+        turnipsHeld: gameState.turnipsOwned,
+        endingCash: gameState.bells
+      });
+
+      const ev = FALLBACK_EVENTS[Math.floor(Math.random() * FALLBACK_EVENTS.length)];
+      gameState.craftMultiplier = ev.craftMult;
+      gameState.dropoffFeeRate = ev.dropoffFee;
+      document.getElementById("eventBadge").textContent = ev.badge;
+      document.getElementById("dailyEventText").textContent = `"Good morning! It’s Week ${weekNum} ${dayName}. ${ev.text}"`;
+
+      document.getElementById("sheldonCoachMessage").textContent =
+        `"Welcome to Week ${weekNum} ${dayName}! You have 8 fresh hours today. Turnips are trading at ${todayPrice} B (${pctChange >= 0 ? "+" : ""}${pctChange}% vs. Sunday’s ${gameState.turnipBuyPrice} B).${spoilNote}${interestNote}"`;
+
+      updateAllUI();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. EXTENSION 1: COMPOUND INTEREST "REALITY CHECK" (STRAND F1.4)
+    // -------------------------------------------------------------------------
+    function setInterestMode(isRealWorld) {
+      gameState.interestMode1999 = isRealWorld;
+      const cozyBtn = document.getElementById("modeCozyBtn");
+      const realBtn = document.getElementById("modeRealBtn");
+      const miniBadge = document.getElementById("loanModeMiniBadge");
+
+      if (isRealWorld) {
+        cozyBtn.className = "btn-cozy btn-cream px-3.5 py-2 text-xs sm:text-sm";
+        realBtn.className = "btn-cozy btn-coral px-3.5 py-2 text-xs sm:text-sm";
+        miniBadge.textContent = "19.99% Credit APR Active";
+        miniBadge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B]";
+      } else {
+        cozyBtn.className = "btn-cozy btn-green px-3.5 py-2 text-xs sm:text-sm";
+        realBtn.className = "btn-cozy btn-cream px-3.5 py-2 text-xs sm:text-sm";
+        miniBadge.textContent = "0% Cozy APR";
+        miniBadge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#A8E6CF] text-[#276749]";
+      }
+      updateLoanComparison();
+    }
+
+    function updateLoanComparison() {
+      const principal = parseInt(document.getElementById("simPrincipalSlider").value) || 50000;
+      const payment = parseInt(document.getElementById("simPaymentSlider").value) || 1500;
+
+      document.getElementById("simPrincipalLabel").textContent = `${principal.toLocaleString()} Bells`;
+      document.getElementById("simPaymentLabel").textContent = `${payment.toLocaleString()} Bells / mo`;
+
+      // 1. Cozy 0% Calculation
+      const cozyMonths = Math.ceil(principal / payment);
+      document.getElementById("cozyMonthsOut").textContent = `${cozyMonths} mos`;
+      document.getElementById("cozyTotalOut").textContent = `${principal.toLocaleString()} Bells`;
+
+      // 2. Real-World 19.99% APR Compounded Monthly Calculation
+      const monthlyRate = 0.1999 / 12;
+      let bal = principal;
+      let months = 0;
+      let totalInterest = 0;
+      const maxMonths = 360; // Cap at 30 years if payment barely covers interest
+
+      while (bal > 0 && months < maxMonths) {
+        const interestCharge = bal * monthlyRate;
+        if (payment <= interestCharge) {
+          months = maxMonths;
+          break;
+        }
+        totalInterest += interestCharge;
+        bal = bal + interestCharge - payment;
+        months++;
+      }
+
+      const realInterestRounded = Math.round(totalInterest);
+      const realTotal = principal + realInterestRounded;
+      const extraPct = ((realInterestRounded / principal) * 100).toFixed(1);
+
+      if (months >= maxMonths) {
+        document.getElementById("realMonthsOut").textContent = "30+ yrs (Trap!)";
+        document.getElementById("realInterestOut").textContent = "Exceeds Principal!";
+        document.getElementById("realTotalOut").textContent = "Never Paid Off!";
+        document.getElementById("extraInterestCallout").textContent = "Payment Too Low!";
+      } else {
+        document.getElementById("realMonthsOut").textContent = `${months} mos (+${months - cozyMonths} mos)`;
+        document.getElementById("realInterestOut").textContent = `+${realInterestRounded.toLocaleString()} Bells`;
+        document.getElementById("realTotalOut").textContent = `${realTotal.toLocaleString()} Bells`;
+        document.getElementById("extraInterestCallout").textContent = `+${extraPct}% Extra Interest Cost!`;
+      }
+
+      // Update Stacked Visual Comparison Bars
+      const scaleMax = Math.max(realTotal, principal * 1.2);
+      const cozyPct = Math.min(100, (principal / scaleMax) * 100);
+      const realPrinPct = Math.min(100, (principal / scaleMax) * 100);
+      const realIntPct = Math.min(100 - realPrinPct, (realInterestRounded / scaleMax) * 100);
+
+      document.getElementById("barCozyPrincipal").style.width = `${cozyPct}%`;
+      document.getElementById("barCozyLabel").textContent = `${principal.toLocaleString()} B (100% Principal)`;
+
+      document.getElementById("barRealPrincipal").style.width = `${realPrinPct}%`;
+      document.getElementById("barRealInterest").style.width = `${realIntPct}%`;
+      document.getElementById("barRealLabel").textContent = `${principal.toLocaleString()} B Principal + ${realInterestRounded.toLocaleString()} B Interest`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. EXTENSION 2: SPREADSHEET & CODING LAB (STRAND C3)
+    // -------------------------------------------------------------------------
+    function renderSpreadsheetTable() {
+      const tbody = document.getElementById("spreadsheetBody");
+      if (!tbody) return;
+
+      let html = "";
+      for (let i = 0; i < gameState.ledger.length; i++) {
+        const rowNum = i + 2;
+        const entry = gameState.ledger[i];
+        const pctStr = entry.dayName === "Sunday" ? "0.0%" : `${entry.pctChange >= 0 ? "+" : ""}${entry.pctChange.toFixed(1)}%`;
+        html += `
+          <tr class="hover:bg-[#FAF6EC]">
+            <td class="sheet-cell sheet-header">${rowNum}</td>
+            <td class="sheet-cell font-bold">${entry.dayLabel || entry.dayName}</td>
+            <td class="sheet-cell font-mono-code">${entry.price}</td>
+            <td class="sheet-cell font-mono-code ${entry.pctChange >= 0 ? "text-[#276749]" : "text-[#B91C1C]"}">${pctStr}</td>
+            <td class="sheet-cell font-mono-code">${entry.taskNet >= 0 ? "+" : ""}${entry.taskNet}</td>
+            <td class="sheet-cell font-mono-code">${entry.hoursUsed || 0}h</td>
+            <td class="sheet-cell font-mono-code">${entry.turnipsHeld}</td>
+            <td class="sheet-cell font-mono-code font-bold">${entry.endingCash}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function checkFormulaChallenge(num) {
+      const val = document.getElementById(`formulaChallenge${num}`).value;
+      const badge = document.getElementById(`c${num}Badge`);
+      const fb = document.getElementById(`c${num}Feedback`);
+
+      if (!val) {
+        badge.textContent = "Unsolved";
+        fb.textContent = "";
+        return;
+      }
+
+      if (val === "correct") {
+        badge.textContent = "✓ Solved!";
+        badge.className = "text-xs font-extrabold text-[#166534]";
+        if (num === 1) fb.textContent = "Spot on! Subtracting Sunday's price (B2) from Monday's (B3) and dividing by B2 gives the exact proportional rate of change.";
+        if (num === 2) fb.textContent = "Awesome coding! That IF statement checks if Day = 'Saturday' and automatically sets spoiled inventory value to 0.";
+        if (num === 3) fb.textContent = "Correct! =SUM(D2:D8) adds the entire range of daily earnings dynamically.";
+      } else {
+        badge.textContent = "Try Again";
+        badge.className = "text-xs font-extrabold text-[#B91C1C]";
+        if (num === 1) fb.textContent = "Not quite! Remember: Percentage Change = (New Value − Old Value) ÷ Old Value.";
+        if (num === 2) fb.textContent = "Check the condition! We need to test whether cell A8 equals 'Saturday'.";
+        if (num === 3) fb.textContent = "Careful! That formula doesn't add all cells from D2 through D8.";
+      }
+    }
+
+    function exportLedgerCSV() {
+      const headers = ["Day", "Turnip_Price_Bells", "Pct_Change_vs_Sunday", "Jobs_Net_Bells", "Hours_Worked", "Turnips_Held", "Ending_Cash_Bells"];
+      const rows = gameState.ledger.map(r => [
+        r.dayLabel || r.dayName,
+        r.price,
+        `${r.pctChange}%`,
+        r.taskNet,
+        r.hoursUsed || 0,
+        r.turnipsHeld,
+        r.endingCash
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Cozy_Isle_Economy_${gameState.totalWeeks}W_Ledger.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. GEMINI AI INTEGRATION (DYNAMIC ISLAND EVENTS & SOCRATIC MATH TUTOR)
+    // -------------------------------------------------------------------------
+    async function callGeminiWithBackoff(promptText, systemInstructionText, responseSchema = null) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: { parts: [{ text: systemInstructionText }] }
+      };
+
+      if (responseSchema) {
+        payload.generationConfig = {
+          responseMimeType: "application/json",
+          responseSchema: responseSchema
+        };
+      }
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty AI response");
+          return text;
+        } catch (err) {
+          if (attempt === delays.length) throw err;
+          await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+
+    async function generateAIDailyEvent() {
+      const btn = document.getElementById("aiEventBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳</span> Tuning Radio...`;
+
+      const dayName = DAYS[gameState.dayIndex];
+      const sysPrompt = "You are Mayor Barnaby, a cheerful capybara mayor of a cozy island economy game for Ontario Grade 8 Math students. Generate a fun, kid-friendly island weather or festival event that slightly adjusts crafting bonus multipliers (between 1.8 and 2.6) and drop-off box fee rates (between 0.10 and 0.30). Keep dialogue under 28 words.";
+      const userPrompt = `Create a unique island event for ${dayName}. Return JSON with badge (short emoji title), dialogue (Mayor Barnaby quote), craftMultiplier (number 1.8 to 2.6), and dropoffFeeRate (number 0.10 to 0.30).`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          badge: { type: "STRING" },
+          dialogue: { type: "STRING" },
+          craftMultiplier: { type: "NUMBER" },
+          dropoffFeeRate: { type: "NUMBER" }
+        },
+        required: ["badge", "dialogue", "craftMultiplier", "dropoffFeeRate"]
+      };
+
+      try {
+        const rawJson = await callGeminiWithBackoff(userPrompt, sysPrompt, schema);
+        const parsed = JSON.parse(rawJson);
+        gameState.craftMultiplier = Math.max(1.5, Math.min(3.0, parsed.craftMultiplier));
+        gameState.dropoffFeeRate = Math.max(0.05, Math.min(0.35, parsed.dropoffFeeRate));
+        document.getElementById("eventBadge").textContent = parsed.badge;
+        document.getElementById("dailyEventText").textContent = `"${parsed.dialogue}"`;
+        updateAllUI();
+      } catch (e) {
+        // Graceful offline/quota fallback
+        const ev = FALLBACK_EVENTS[Math.floor(Math.random() * FALLBACK_EVENTS.length)];
+        gameState.craftMultiplier = ev.craftMult;
+        gameState.dropoffFeeRate = ev.dropoffFee;
+        document.getElementById("eventBadge").textContent = ev.badge;
+        document.getElementById("dailyEventText").textContent = `"${ev.text}"`;
+        updateAllUI();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨</span> New AI Island Event`;
+      }
+    }
+
+    async function askSheldonHint(contextType) {
+      const coachEl = document.getElementById("sheldonCoachMessage");
+      coachEl.textContent = "🐢 Professor Sheldon is adjusting his spectacles and reviewing your numbers...";
+
+      const dayName = DAYS[gameState.dayIndex];
+      const price = gameState.dailyPrices[gameState.dayIndex];
+      const sysPrompt = "You are Professor Sheldon, a kind, wise tortoise math teacher helping a Grade 8 student in Ontario. Give a short, encouraging Socratic hint (max 2 sentences) tailored to their exact game numbers. Guide them to calculate the step themselves without just giving the final answer.";
+
+      let userPrompt = "";
+      if (contextType === "turnip") {
+        userPrompt = `It is ${dayName}. Student has ${gameState.bells} Bells, ${gameState.turnipsOwned} turnips bought at ${gameState.turnipBuyPrice} B each, and today's turnip price is ${price} B. Give a Socratic Grade 8 hint about percentage gain/loss or unit rate budgeting.`;
+      } else if (contextType === "loan") {
+        const p = document.getElementById("simPrincipalSlider").value;
+        const m = document.getElementById("simPaymentSlider").value;
+        userPrompt = `Student is comparing a ${p} B loan with ${m} B monthly payments at 0% APR vs 19.99% APR compounded monthly. Ask a guiding question about how monthly interest eats into their ${m} B payment.`;
+      }
+
+      try {
+        const hintText = await callGeminiWithBackoff(userPrompt, sysPrompt);
+        coachEl.textContent = `"${hintText.trim()}"`;
+      } catch (e) {
+        // Graceful fallback hint
+        if (contextType === "turnip") {
+          coachEl.textContent = `"Hint: Subtract your Sunday buy price (${gameState.turnipBuyPrice} B) from today's price (${price} B), then divide that difference by ${gameState.turnipBuyPrice} B to find your percentage change!"`;
+        } else {
+          coachEl.textContent = `"Hint: Multiply the loan principal by (0.1999 ÷ 12) to see how much of your first monthly payment goes straight to interest before shrinking the debt!"`;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. NAVIGATION TABS & MODALS
+    // -------------------------------------------------------------------------
+    function switchTab(tabName) {
+      ["island", "loans", "sheets"].forEach(name => {
+        const panel = document.getElementById(`tabPanel-${name}`);
+        const btn = document.getElementById(`tabBtn-${name}`);
+        if (name === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "btn-cozy btn-yellow px-5 py-2.5 text-base flex items-center gap-2";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "btn-cozy btn-cream px-5 py-2.5 text-base flex items-center gap-2";
+        }
+      });
+
+      if (tabName === "island") drawTurnipPriceChart();
+      if (tabName === "loans") updateLoanComparison();
+      if (tabName === "sheets") renderSpreadsheetTable();
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // Boot simulation on window load
+    window.onload = function () {
+      resetWeekSimulation();
+      updateLoanComparison();
+      openSetupModal();
+    };
+  </script>
+</body>
+</html>
